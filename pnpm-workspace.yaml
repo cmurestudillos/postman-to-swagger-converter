@@ -1,6 +1,5 @@
 allowBuilds:
   electron: true
-  electron-winstaller: true
 
 # Overrides de seguridad para dependencias transitivas (casi todas de electron-builder).
 # Norma general: acotar a la misma major y, ante un aviso nuevo de `pnpm audit`, subir el mínimo.
@@ -8,7 +7,7 @@ allowBuilds:
 # no hacen falta) cada vez que se actualice electron-builder.
 overrides:
   tmp: "~0.2.7"
-  form-data: ">=4.0.6"
+  form-data: ">=4.0.6 <5.0.0"
   # Excepción de major: no hay 7.x corregida y app-builder-lib pide tar@^7.
   # tar 8 rompe node-gyp (tar.extract() sin `file`); no afecta mientras no haya dependencias
   # nativas. Si se añade alguna, revisar este override. Requiere Node >= 22.
