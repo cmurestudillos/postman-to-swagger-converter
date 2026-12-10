@@ -1,10 +1,16 @@
 allowBuilds:
   electron: true
-  electron-winstaller: true
 
+# Overrides de seguridad para dependencias transitivas (casi todas de electron-builder).
+# Norma general: acotar a la misma major y, ante un aviso nuevo de `pnpm audit`, subir el mínimo.
+# Las excepciones que fuerzan una major distinta van comentadas: revisarlas (y quitarlas si ya
+# no hacen falta) cada vez que se actualice electron-builder.
 overrides:
   tmp: "~0.2.7"
-  form-data: ">=4.0.6"
+  form-data: ">=4.0.6 <5.0.0"
+  # Excepción de major: no hay 7.x corregida y app-builder-lib pide tar@^7.
+  # tar 8 rompe node-gyp (tar.extract() sin `file`); no afecta mientras no haya dependencias
+  # nativas. Si se añade alguna, revisar este override. Requiere Node >= 22.
   tar: ">=8.0.0 <9.0.0"
   cross-spawn: ">=7.1.0 <8.0.0"
   undici: ">=8.12.2 <9.0.0"
@@ -15,7 +21,15 @@ overrides:
   fast-uri: ">=3.1.9 <4.0.0"
   http-cache-semantics: ">=4.2.1 <5.0.0"
   global-agent: ">=4.1.3 <5.0.0"
+  # Excepciones de major para corregir minimatch/glob: app-builder-lib pide asar 3 y
+  # universal 2, que usan glob 7. No se puede forzar glob >= 14 directamente porque glob >= 9
+  # quitó la API de callbacks. asar 4 y universal 3 son ESM, pero app-builder-lib los carga con
+  # import() dinámico. Quitar cuando electron-builder los declare de serie.
   "@electron/asar": ">=4.3.4 <5.0.0"
   "@electron/universal": ">=3.0.6 <4.0.0"
   "minimatch@>=7.0.0 <11.0.8": ">=11.0.8 <12.0.0"
+  # Eliminado: solo hace falta para el destino Squirrel.Windows y aquí se usa NSIS. Arrastraba
+  # electron-winstaller -> asar 3 y temp -> rimraf 2 -> glob 7 (vulnerables).
+  # QUITAR esta línea antes de usar el destino `squirrel` o el build fallará con
+  # "Cannot find module electron-builder-squirrel-windows".
   electron-builder-squirrel-windows: "-"
