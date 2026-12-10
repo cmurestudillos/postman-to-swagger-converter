@@ -4,6 +4,9 @@
     "description": "Conversor de colecciones Postman a formato YAML para Swagger Editor",
     "main": "main.js",
     "packageManager": "pnpm@11.1.2",
+    "engines": {
+        "node": ">=22.12"
+    },
     "scripts": {
         "postinstall": "node node_modules/electron/install.js",
         "start": "electron .",
