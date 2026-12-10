@@ -31,5 +31,6 @@ overrides:
   # Eliminado: solo hace falta para el destino Squirrel.Windows y aquí se usa NSIS. Arrastraba
   # electron-winstaller -> asar 3 y temp -> rimraf 2 -> glob 7 (vulnerables).
   # QUITAR esta línea antes de usar el destino `squirrel` o el build fallará con
-  # "Cannot find module electron-builder-squirrel-windows".
+  # "Cannot find module electron-builder-squirrel-windows". Añadir además
+  # `electron-winstaller: true` en `allowBuilds` (arriba), o pnpm bloqueará su script de instalación.
   electron-builder-squirrel-windows: "-"
